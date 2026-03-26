@@ -1,0 +1,31 @@
+"""Logging configuration."""
+
+import logging.config
+
+from app.core.config import get_settings
+
+
+def configure_logging() -> None:
+    """Configure standard application logging once on startup."""
+    settings = get_settings()
+    logging.config.dictConfig(
+        {
+            "version": 1,
+            "disable_existing_loggers": False,
+            "formatters": {
+                "default": {
+                    "format": "%(asctime)s %(levelname)s [%(name)s] %(message)s",
+                }
+            },
+            "handlers": {
+                "console": {
+                    "class": "logging.StreamHandler",
+                    "formatter": "default",
+                }
+            },
+            "root": {
+                "handlers": ["console"],
+                "level": settings.log_level,
+            },
+        }
+    )
